@@ -1,0 +1,19 @@
+{
+ "name": "innoverse-notes-api",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "engines": {
+  "node": ">=22"
+ },
+ "scripts": {
+  "start": "node --env-file-if-exists=.env src/server.js",
+  "dev": "node --env-file-if-exists=.env --watch src/server.js",
+  "test": "node --test"
+ },
+ "dependencies": {
+  "cors": "^2.8.5",
+  "express": "^5.1.0",
+  "mongoose": "^9.13.6"
+ }
+}
