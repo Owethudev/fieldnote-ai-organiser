@@ -1,0 +1,13 @@
+{
+  "name": "fieldnote-ai-organiser",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {"node": ">=22.12"},
+  "scripts": {
+    "setup": "npm ci --prefix backend && npm ci --prefix frontend",
+    "dev:api": "npm run dev --prefix backend",
+    "dev:web": "npm run dev --prefix frontend",
+    "test": "npm test --prefix backend && npm test --prefix frontend",
+    "build": "npm run build --prefix frontend"
+  }
+}

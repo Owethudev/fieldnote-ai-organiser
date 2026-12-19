@@ -1,0 +1,3 @@
+Release handoff: the profile page is ready, but the mobile menu still needs an accessibility pass.
+
+Maya will test keyboard navigation on the profile page by 2027-01-05. High priority: Liam will check the staging smoke tests by 2027-01-06. The screenshots can wait; no owner or due date was assigned to update them.
