@@ -12,7 +12,7 @@ const note: Note = {
   createdAt: '2026-12-19T12:00:00Z', tasks: [task],
 }
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status })
-function mockApi(handler: (url: string, options?: RequestInit) => Response | undefined,
+function mockApi(handler: (url: string, options?: RequestInit) => Response | Promise<Response> | undefined,
   initial: { notes?: Note[]; tasks?: Task[] } = {}) {
   const fetch = vi.fn(async (url: string, options?: RequestInit) => {
     const response = handler(url, options)
@@ -53,6 +53,25 @@ describe('Fieldnote workspace', () => {
     expect(await screen.findByRole('heading', { name: 'Note summary' })).toHaveFocus()
     expect(source()).toHaveValue('')
     expect(fetch).toHaveBeenCalledWith('/api/notes', expect.objectContaining({ method: 'POST', body: JSON.stringify({ text: note.text }) }))
+  })
+
+  it('shows honest processing feedback without replacing an earlier recap', async () => {
+    let resolveSave: (value: Response) => void = () => {}
+    const saving = new Promise<Response>(resolve => { resolveSave = resolve })
+    const newNote = { ...note, id: 'note-new', summary: 'A new recap.' }
+    mockApi((url, options) => url === '/api/notes' && options?.method === 'POST' ? saving : undefined, { notes: [note] })
+    render(<App />)
+    expect(await screen.findByText(note.summary)).toBeInTheDocument()
+    fireEvent.change(source(), { target: { value: 'A second note' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Organise note' }))
+    expect(screen.getByText('Working through your notes').closest('[role="status"]')).toBeInTheDocument()
+    expect(screen.getByText(note.summary)).toBeInTheDocument()
+    expect(source()).toHaveAttribute('readonly')
+    expect(screen.getByRole('button', { name: 'Organising…' })).toBeDisabled()
+    resolveSave(reply({ note: newNote }, 201))
+    expect(await screen.findByText(newNote.summary)).toBeInTheDocument()
+    expect(screen.queryByText('Working through your notes')).not.toBeInTheDocument()
+    expect(screen.getByText(/Check them against your original notes/)).toBeInTheDocument()
   })
 
   it('preserves the draft and shows the server message when save fails', async () => {
