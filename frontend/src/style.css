@@ -22,12 +22,12 @@ button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .65; }
 :focus-visible { outline: 3px solid #a67df3; outline-offset: 3px; }
 .screen-reader { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 10; background: white; color: var(--ink); padding: .75rem 1rem; translate: 0 -160%; }
-.skip-link:focus { translate: 0 0; }
+.skip-link { position: fixed; top: .75rem; left: .75rem; z-index: 10; background: white; color: var(--ink); padding: .75rem 1rem; clip-path: inset(50%); }
+.skip-link:focus { clip-path: none; }
 .site-wrap { width: min(calc(100% - 2rem), 71rem); margin-inline: auto; }
 .masthead { padding-block: 1.1rem; border-bottom: 1px solid #3a3542; }
 .brand { display: flex; align-items: center; gap: .58rem; font-size: 1.23rem; font-weight: 780; letter-spacing: -.05em; }
-.brand-icon { color: var(--lilac); font-size: 1.66rem; line-height: 1; }
+.brand-icon { color: var(--lilac); width: 1.42rem; height: 1.42rem; flex: none; }
 .status-tag { display: inline-flex; align-items: center; gap: .44rem; border: 1px solid var(--night-line); border-radius: 99px; color: #eee8f8; padding: .28rem .65rem; font-size: .76rem; }
 .status-tag > span { background: var(--lilac); border-radius: 50%; width: .43rem; height: .43rem; }
 .workspace { padding-block: clamp(1.4rem, 4.5vw, 3.4rem) 1.6rem; }
@@ -56,6 +56,7 @@ textarea, select, input:not([type="checkbox"]) { width: 100%; border: 1px solid 
 textarea { resize: vertical; line-height: 1.55; margin-top: .6rem; min-height: 8.5rem; background: #18161f; color: #fbf8ff; border-color: var(--night-line); }
 textarea::placeholder { color: #a6a0b4; }
 .primary, .secondary { border: 1px solid transparent; font-weight: 715; min-height: 2.75rem; border-radius: 99px; padding: .52rem .85rem; }
+.action-arrow { display: inline-block; vertical-align: -.14em; width: 1em; height: 1em; margin-inline-start: .15em; }
 .primary { color: #201632; background: var(--lilac); }
 .primary:not(:disabled):hover { background: #ebddff; }
 .secondary { color: #3f2d59; background: #f0e9f7; border-color: #d8cbe5; }

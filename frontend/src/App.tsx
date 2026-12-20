@@ -106,7 +106,7 @@ export default function App() {
     <a className="skip-link" href="#main">Skip to workspace</a>
     <header className="masthead">
       <div className="site-wrap flex flex-wrap items-center justify-between gap-3">
-        <div className="brand"><span className="brand-icon" aria-hidden="true">✳</span> Fieldnote</div>
+        <div className="brand"><svg className="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" /></svg> Fieldnote</div>
         <span className="status-tag"><span aria-hidden="true" /> Local workspace</span>
       </div>
     </header>
@@ -130,10 +130,10 @@ export default function App() {
             <label className="field-label" htmlFor="note-text">Your notes</label>
             <p id="note-hint" className="hint">Paste your notes. Use <strong>TODO:</strong> to flag action items clearly.</p>
             <textarea id="note-text" ref={textInput} value={text} onChange={event => setText(event.target.value)} required maxLength={limit} rows={7}
-              aria-describedby="note-hint" readOnly={saving} placeholder={'Release planning\nThe homepage is ready for review.\nTODO: Update the preview link'} />
+              aria-describedby="note-hint" readOnly={saving} placeholder="Paste meeting notes, a transcript or a rough idea…" />
             <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
               <span className="hint">{text.length.toLocaleString('en-ZA')} / {limit.toLocaleString('en-ZA')}</span>
-              <button className="primary" type="submit" disabled={loading || saving || !!loadError || !text.trim()}>{saving ? 'Organising…' : 'Organise note'} <span aria-hidden="true">↗</span></button>
+              <button className="primary" type="submit" disabled={loading || saving || !!loadError || !text.trim()}>{saving ? 'Organising…' : 'Organise note'} <svg className="action-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
             </div>
             {noteError && <p role="alert" className="message error">{noteError}</p>}
           </form>
@@ -156,7 +156,7 @@ export default function App() {
             <div className="label-line"><span>02</span> RECAP</div>
             <h2 id="summary-heading" ref={summaryTitle} tabIndex={-1}>Note summary</h2>
             {saving && <div className="processing" role="status">
-              <span aria-hidden="true">✳</span>
+              <span aria-hidden="true">…</span>
               <div><strong>Working through your notes</strong><p>The local model is drafting a recap and suggesting tasks, owners and dates. The first run can take a minute.</p></div>
             </div>}
             {activeNote ? <>
