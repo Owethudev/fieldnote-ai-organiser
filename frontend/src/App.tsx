@@ -106,16 +106,16 @@ export default function App() {
     <a className="skip-link" href="#main">Skip to workspace</a>
     <header className="masthead">
       <div className="site-wrap flex flex-wrap items-center justify-between gap-3">
-        <div className="brand"><span className="brand-icon" aria-hidden="true">≡</span> Fieldnote</div>
-        <span className="status-tag"><span aria-hidden="true" /> Works without a paid AI API</span>
+        <div className="brand"><svg className="brand-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" /></svg> Fieldnote</div>
+        <span className="status-tag"><span aria-hidden="true" /> Local workspace</span>
       </div>
     </header>
 
     <main id="main" className="site-wrap workspace" tabIndex={-1}>
       <section className="hero" aria-labelledby="page-title">
-        <div className="overline"><span aria-hidden="true">✦</span> NOTES → ACTION</div>
+        <div className="overline"><span aria-hidden="true">✦</span> THE NOTES DESK</div>
         <h1 id="page-title">Find the next step <em>in the mess.</em></h1>
-        <p>Turn rough notes into a short recap and a task list you can actually use.</p>
+        <p>Paste the rough version. Keep the recap and the next steps.</p>
       </section>
 
       {loading && <p role="status" className="load-info">Loading your workspace…</p>}
@@ -123,17 +123,17 @@ export default function App() {
       <div className="screen-reader" role="status" aria-live="polite">{announcement}</div>
 
       <div className="workspace-grid">
-        <section className="panel" aria-labelledby="capture-heading">
-          <div className="label-line">01 <span>CAPTURE</span></div>
+        <section className="panel capture" aria-labelledby="capture-heading">
+          <div className="label-line"><span>01</span> CAPTURE</div>
           <h2 id="capture-heading">Add a note</h2>
           <form onSubmit={submitNote}>
             <label className="field-label" htmlFor="note-text">Your notes</label>
             <p id="note-hint" className="hint">Paste your notes. Use <strong>TODO:</strong> to flag action items clearly.</p>
             <textarea id="note-text" ref={textInput} value={text} onChange={event => setText(event.target.value)} required maxLength={limit} rows={7}
-              aria-describedby="note-hint" readOnly={saving} placeholder={'Release planning\nThe homepage is ready for review.\nTODO: Update the preview link'} />
+              aria-describedby="note-hint" readOnly={saving} placeholder="Paste meeting notes, a transcript or a rough idea…" />
             <div className="flex flex-wrap items-center justify-between gap-3 mt-3">
               <span className="hint">{text.length.toLocaleString('en-ZA')} / {limit.toLocaleString('en-ZA')}</span>
-              <button className="primary" type="submit" disabled={loading || saving || !!loadError || !text.trim()}>{saving ? 'Organising…' : 'Organise note'} <span aria-hidden="true">↗</span></button>
+              <button className="primary" type="submit" disabled={loading || saving || !!loadError || !text.trim()}>{saving ? 'Organising…' : 'Organise note'} <svg className="action-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
             </div>
             {noteError && <p role="alert" className="message error">{noteError}</p>}
           </form>
@@ -151,33 +151,40 @@ export default function App() {
           </div>
         </section>
 
-        <section className="panel recap" aria-labelledby="summary-heading">
-          <div className="label-line">02 <span>RECAP</span></div>
-          <h2 id="summary-heading" ref={summaryTitle} tabIndex={-1}>Note summary</h2>
-          {activeNote ? <>
-            <div className="summary-copy"><p className="muted-small">Saved {dateLabel(activeNote.createdAt)}</p><p>{activeNote.summary || 'There was no summary in this note.'}</p></div>
-            <details className="source"><summary>View original notes</summary><p>{activeNote.text}</p></details>
-          </> : <div className="empty-note"><span aria-hidden="true">✦</span><p>Organise a note to see its recap here.</p></div>}
-          {notes.length > 1 && <div className="history">
-            <label className="field-label" htmlFor="history">Previous notes</label>
-            <select id="history" value={activeNoteId ?? ''} onChange={event => setActiveNoteId(event.target.value)}>
-              {notes.map((note, index) => <option key={note.id} value={note.id}>{notes.length - index}. {note.text.trim().split(/\r?\n/)[0].slice(0, 58)} · {dateLabel(note.createdAt)}</option>)}
-            </select>
-          </div>}
-        </section>
+        <div className="work-sheet">
+          <section className="panel recap" aria-labelledby="summary-heading">
+            <div className="label-line"><span>02</span> RECAP</div>
+            <h2 id="summary-heading" ref={summaryTitle} tabIndex={-1}>Note summary</h2>
+            {saving && <div className="processing" role="status">
+              <span aria-hidden="true">…</span>
+              <div><strong>Working through your notes</strong><p>The local model is drafting a recap and suggesting tasks, owners and dates. The first run can take a minute.</p></div>
+            </div>}
+            {activeNote ? <>
+              <div className="summary-copy"><p className="muted-small">Saved {dateLabel(activeNote.createdAt)}</p><p>{activeNote.summary || 'There was no summary in this note.'}</p></div>
+              <p className="hint review-hint">AI suggestions can miss details. Check them against your original notes.</p>
+              <details className="source"><summary>View original notes</summary><p>{activeNote.text}</p></details>
+            </> : saving ? null : <div className="empty-note"><span aria-hidden="true">✦</span><p>Organise a note to see its recap here.</p></div>}
+            {notes.length > 1 && <div className="history">
+              <label className="field-label" htmlFor="history">Previous notes</label>
+              <select id="history" value={activeNoteId ?? ''} onChange={event => setActiveNoteId(event.target.value)}>
+                {notes.map((note, index) => <option key={note.id} value={note.id}>{notes.length - index}. {note.text.trim().split(/\r?\n/)[0].slice(0, 58)} · {dateLabel(note.createdAt)}</option>)}
+              </select>
+            </div>}
+          </section>
 
-        <section className="panel tasks-panel" aria-labelledby="task-heading">
-          <div className="flex flex-wrap justify-between items-end gap-4">
-            <div><div className="label-line">03 <span>FOLLOW THROUGH</span></div><h2 id="task-heading">Task list</h2></div>
-            <div className="counts"><span>{openCount} open</span><span>{tasks.length - openCount} done</span></div>
-          </div>
-          <div className="task-tools">
-            <p className="hint">Tasks from all saved notes.</p>
-            <label className="filter-label">Show <select value={filter} onChange={event => setFilter(event.target.value as typeof filter)}><option value="all">All tasks</option><option value="open">Open only</option><option value="done">Done only</option></select></label>
-          </div>
-          {shownTasks.length > 0 ? <ul className="task-list">{shownTasks.map(task => <TaskRow key={task.id} task={task} onUpdate={updateTask} />)}</ul>
-            : <p className="task-empty">{loading ? 'Loading tasks…' : loadError ? 'Tasks are unavailable.' : tasks.length === 0 ? 'No tasks yet. Start with a note above.' : 'No tasks match this filter.'}</p>}
-        </section>
+          <section className="panel tasks-panel" aria-labelledby="task-heading">
+            <div className="flex flex-wrap justify-between items-end gap-4">
+              <div><div className="label-line"><span>03</span> FOLLOW THROUGH</div><h2 id="task-heading">Task list</h2></div>
+              <div className="counts"><span>{openCount} open</span><span>{tasks.length - openCount} done</span></div>
+            </div>
+            <div className="task-tools">
+              <p className="hint">Tasks from all saved notes.</p>
+              <label className="filter-label">Show <select value={filter} onChange={event => setFilter(event.target.value as typeof filter)}><option value="all">All tasks</option><option value="open">Open only</option><option value="done">Done only</option></select></label>
+            </div>
+            {shownTasks.length > 0 ? <ul className="task-list">{shownTasks.map(task => <TaskRow key={task.id} task={task} onUpdate={updateTask} />)}</ul>
+              : <p className="task-empty">{loading ? 'Loading tasks…' : loadError ? 'Tasks are unavailable.' : tasks.length === 0 ? 'No tasks yet. Start with a note above.' : 'No tasks match this filter.'}</p>}
+          </section>
+        </div>
       </div>
     </main>
     <footer className="site-wrap footer"><span>FIELDNOTE</span><p>Your notes are saved to this app’s database. Don’t paste secrets or sensitive information.</p></footer>
